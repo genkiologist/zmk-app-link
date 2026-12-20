@@ -1,0 +1,4 @@
+name: zmk-app-link
+build:
+  cmake: .
+  kconfig: Kconfig

@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+config ZMK_APP_LINK
+	bool "Send keys to the Keeb app over a dedicated GATT service while it asks for them"
+	depends on ZMK_BLE
+	help
+	  While the Keeb app on an iPhone or iPad is in use, keyboard, consumer and mouse
+	  reports go to the app through a dedicated GATT characteristic instead of HID,
+	  so iOS does not take shortcuts such as Cmd-Tab. When the app stops asking,
+	  the keyboard goes back to being an ordinary HID keyboard.
+
+if ZMK_APP_LINK
+
+config ZMK_APP_LINK_TIMEOUT_MS
+	int "Go back to HID when the app has not written for this long (ms)"
+	default 4000
+
+config ZMK_APP_LINK_LAYER_OS_IOS
+	int "Layer to turn off while linked (your iOS layer), -1 for none"
+	default -1
+
+config ZMK_APP_LINK_LAYER_OS_WIN
+	int "Layer to turn on while linked to a Windows PC, -1 for none"
+	default -1
+
+endif
