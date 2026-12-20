@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: MIT
 //
 // アプリ直結: iPhone・iPad のアプリが使っている間だけ、キーとトラックボールを
 // HID（iOS から見たキーボード）ではなく専用の GATT 特性で渡す。

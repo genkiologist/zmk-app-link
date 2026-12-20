@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: MIT
 
 config ZMK_APP_LINK
 	bool "Send keys to the Keeb app over a dedicated GATT service while it asks for them"
