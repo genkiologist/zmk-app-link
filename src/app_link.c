@@ -36,10 +36,14 @@ LOG_MODULE_REGISTER(app_link, CONFIG_ZMK_LOG_LEVEL);
 
 enum { MSG_STOPPED = 0, MSG_KEYBOARD = 1, MSG_CONSUMER = 2, MSG_MOUSE = 3 };
 
-#define MAX_BODY                                                                                   \
-    MAX(MAX(sizeof(struct zmk_hid_keyboard_report_body),                                           \
-            sizeof(struct zmk_hid_consumer_report_body)),                                          \
-        sizeof(struct zmk_hid_mouse_report_body))
+// マウスの報告の型は CONFIG_ZMK_POINTING のときだけ中身がある（無いと sizeof できない）
+#define KEY_BODY                                                                                   \
+    MAX(sizeof(struct zmk_hid_keyboard_report_body), sizeof(struct zmk_hid_consumer_report_body))
+#if IS_ENABLED(CONFIG_ZMK_POINTING)
+#define MAX_BODY MAX(KEY_BODY, sizeof(struct zmk_hid_mouse_report_body))
+#else
+#define MAX_BODY KEY_BODY
+#endif
 
 struct link_msg {
     uint8_t len; // type を含む
