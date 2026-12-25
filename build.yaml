@@ -1,5 +1,6 @@
 # Self-test: the module must build on a split central, on the peripheral (where it is left out),
-# and with the layer options set.
+# with and without pointing (mouse) support, on a right half made the central, and with the
+# layer options set. The module itself is loaded through zephyr/module.yml at the repo root.
 include:
   - board: nice_nano_v2
     shield: corne_left
@@ -9,3 +10,11 @@ include:
     shield: corne_left
     cmake-args: -DCONFIG_ZMK_APP_LINK_LAYER_OS_IOS=2 -DCONFIG_ZMK_APP_LINK_LAYER_OS_WIN=1
     artifact-name: corne_left_with_layers
+  - board: nice_nano_v2
+    shield: corne_left
+    cmake-args: -DCONFIG_ZMK_POINTING=y
+    artifact-name: corne_left_pointing
+  - board: nice_nano_v2
+    shield: corne_right
+    cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=y -DCONFIG_ZMK_POINTING=y
+    artifact-name: corne_right_central_pointing
